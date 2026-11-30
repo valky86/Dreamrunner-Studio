@@ -1,0 +1,39 @@
+id: sp_character_intro
+category: scene_pattern
+title: "Character Introduction (3-Beat Arc)"
+intent: "Establish space and full-body posture before narrowing into a calm detail or close-up expression."
+grammar_arc:
+  - phase: establish_space
+    shot_size: FS
+    angle: eye_level
+    movement: static
+    duration_hint_s: [4.5, 6.5]
+    framing: "Full-body establishing frame showing character posture in relation to the environment; seen in rear three-quarter or mid-distance silhouette without detailed facial features."
+  - phase: daily_action
+    shot_size: MS
+    angle: eye_level
+    movement: pan_tilt
+    duration_hint_s: [4.5, 6.5]
+    framing: "Waist-up action focusing on hands, clothing texture, and shoulder posture as they engage with the space."
+  - phase: emotional_settle
+    shot_size: CU
+    angle: eye_level
+    movement: push_in
+    duration_hint_s: [4.5, 6.0]
+    framing: "Tight close-up with shallow background blur revealing calm eye line and subtle facial expression."
+adaptation_rules:
+  - "If the scene has 4+ beats, insert an additional MS action beat before narrowing to CU."
+  - "Keep facial details strictly reserved for the closing CU; keep FS and MS focused on posture, wardrobe, and hands."
+  - "In the closing CU, direct at most ONE micro-expression beat using baseline -> trigger -> reaction -> settle and body part x action x direction x magnitude x speed x timing."
+hard_constraints:
+  min_azimuth_shift_deg: 30
+  max_ecu_in_scene: 1
+  face_only_in_cu_ecu: true
+h3_visual_translation:
+  prefer:
+    - "Anchor posture and spatial surroundings first; in the closing close-up, write one ordered micro-expression (e.g., 'composed face and steady gaze; after a brief pause, softened eyes with lower eyelids lifting slightly and one mouth corner turning up slowly with small magnitude before a soft exhale returns her to composure')."
+  avoid:
+    - "Never describe facial skin texture or detailed expressions in full or medium shots."
+    - "Never use vague expression shorthand like 'smirks' or issue contradictory simultaneous commands across eyebrows, eyes, nose, jaw, and lips."
+  diegetic_sound_hooks:
+    - "Soft footsteps, fabric rustle, and quiet ambient room tone."

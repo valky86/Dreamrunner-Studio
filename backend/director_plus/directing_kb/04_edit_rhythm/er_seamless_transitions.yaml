@@ -1,0 +1,22 @@
+id: er_seamless_transitions
+category: edit_rhythm
+title: "Seamless Visual Bridges (Whip Pan, Pull-Out, Match Cut)"
+intent: "Link consecutive scenes organically via motivated exit and entry motion vectors."
+grammar_arc:
+  - phase: exit_beat
+    shot_size: MS
+    angle: eye_level
+    movement: whip_pan
+    duration_hint_s: [4.0, 5.5]
+    framing: "Complete the main action first, then execute a clean exit motion vector (rightward whip or slow pull-out) in the final second."
+adaptation_rules:
+  - "Use whip_pan for high-energy transitions, pull_out for emotional closure."
+hard_constraints:
+  max_simultaneous_vectors: 1
+h3_visual_translation:
+  prefer:
+    - "Specify consistent exit motion: 'ending with a swift rightward horizontal camera whip into soft motion blur'."
+  avoid:
+    - "Never write 'match cut to' or 'transition to' inside a single clip prompt."
+  diegetic_sound_hooks:
+    - "Airy whoosh or crisp door latch click near the final second."

@@ -1,0 +1,23 @@
+id: cg_emotional_push_pull
+category: camera_grammar
+title: "Emotional Push-In & Pull-Out"
+intent: "Guide viewer empathy via slow push-in on rising emotion and steady pull-out on closure or isolation."
+grammar_arc:
+  - phase: empathy_glide
+    shot_size: ANY
+    angle: eye_level
+    movement: push_in
+    duration_hint_s: [4.5, 7.5]
+    framing: "Slow, steady forward glide tightening subtly toward the subject as emotion deepens, or steady pull-out on release."
+adaptation_rules:
+  - "Alternate static and push-in shots; avoid pushing in on two consecutive shots of the same face."
+hard_constraints:
+  min_azimuth_shift_deg: 30
+  max_simultaneous_vectors: 1
+h3_visual_translation:
+  prefer:
+    - "Imperceptibly slow forward camera glide tightening smoothly toward the subject."
+  avoid:
+    - "Do not combine push-in with simultaneous orbit or Dutch tilt."
+  diegetic_sound_hooks:
+    - "Soft exhale, quiet room resonance, subtle clothing rustle."

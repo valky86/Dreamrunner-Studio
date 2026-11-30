@@ -1,0 +1,15 @@
+Dreamrunner Studio — License & Upstream Attribution Notice
+============================================================
+
+Portions of Dreamrunner Studio (including the studio data model, FFmpeg assembly
+engine, SVG rasterization, and base web UI framework) are built upon Showrunner
+and Wan2GP by DeepBeepMeep:
+  https://github.com/deepbeepmeep/Wan2GP
+  Copyright (c) 2026 DeepBeepMeep — WanGP Community License 2.0
+
+MiniMax-H3 / PIKA H3 prompt architecture, continuity standards, and reference
+slot binding concepts are built upon nanfeng-prompt-nodes-v15 by ggwwbb0310:
+  https://github.com/ggwwbb0310/nanfeng-prompt-nodes-v15
+
+Please refer to the upstream repositories above for the full terms of the
+WanGP Community License 2.0 and third-party notices.

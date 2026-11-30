@@ -1,0 +1,37 @@
+id: sp_cutaway_bridge
+category: scene_pattern
+title: "Cutaway Bridge (Atmospheric Transition)"
+intent: "Provide distortion-free visual breathing room, time passage, or spatial reset between scenes."
+grammar_arc:
+  - phase: ambient_space
+    shot_size: MS
+    angle: eye_level
+    movement: static
+    duration_hint_s: [4.0, 5.5]
+    framing: "Quiet environmental frame of light across architecture, foliage, or tabletop objects."
+  - phase: sensory_detail
+    shot_size: CU
+    angle: eye_level
+    movement: pan_tilt
+    duration_hint_s: [4.0, 5.5]
+    framing: "Close detail of rising steam, rain droplets on glass, or sunlit dust motes drifting slowly."
+  - phase: spatial_reset
+    shot_size: ELS_LS
+    angle: eye_level
+    movement: static
+    duration_hint_s: [4.5, 6.0]
+    framing: "Wide exterior or architectural view establishing the new time of day or location."
+adaptation_rules:
+  - "Always drop cast references and route to pure T2V generation."
+  - "Never write negative phrases like 'no people' or 'no face'; describe only visible surfaces, light, and objects."
+hard_constraints:
+  max_ecu_in_scene: 1
+  max_dutch_in_scene: 0
+  face_only_in_cu_ecu: true
+h3_visual_translation:
+  prefer:
+    - "Highlight natural physics: drifting steam, swaying leaves, water ripples, warm sunbeams."
+  avoid:
+    - "Do not write 'no human face in frame' or other negative nouns inside positive descriptions."
+  diegetic_sound_hooks:
+    - "Distant traffic hush, gentle rain, wind chime, or kettle simmer."

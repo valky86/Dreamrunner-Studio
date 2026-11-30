@@ -1,0 +1,33 @@
+{
+  "server_host": "127.0.0.1",
+  "server_port": 8090,
+  "productions_root": "productions",
+  "ui_language": "en",
+  "first_run_completed": false,
+  "api_provider": "modelscope",
+  "modelscope_base_url": "https://api-inference.modelscope.cn/v1",
+  "modelscope_model": "Qwen/Qwen3.8-Flash-Next",
+  "modelscope_vision_model": "Qwen/Qwen3.8-27B",
+  "modelscope_tokens": [
+    "YOUR_API_KEY_HERE"
+  ],
+  "thinking_mode": true,
+  "custom_providers": [],
+  "comfyui_url": "http://127.0.0.1:8188",
+  "comfyui_dir": "",
+  "comfyui_auto_start": false,
+  "comfyui_startup_script": "",
+  "comfyui_workflow_t2v": "workflows/video_pika_h3_flex_t2v.json",
+  "comfyui_workflow_i2v": "workflows/video_pika_h3_flex_fl2va.json",
+  "comfyui_workflow_r2v": "workflows/video_pika_h3_flex_ref2va.json",
+  "comfyui_workflow_fl2v": "workflows/video_pika_h3_flex_fl2va.json",
+  "custom_workflows": {},
+  "generation_backend": "comfyui",
+  "scoring_backend": "ace_step",
+  "scoring_comfyui_workflow": "workflows/audio_ace_step1_5_xl_turbo.json",
+  "plan_strategy": "story_grammar",
+  "energy_strict_grounding": false,
+  "captions_mcp_enabled": true,
+  "captions_default_style": "cinematic_gold_serif",
+  "enable_post_shoot_vlm_audit": false
+}

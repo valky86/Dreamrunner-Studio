@@ -1,0 +1,57 @@
+version: "1.0"
+role: "Tier 0 Universal Directing Law (Always Active)"
+
+shot_size_ladder:
+  - index: 0
+    code: ELS_LS
+    name: "Extreme Long / Long Shot"
+    purpose: "Environment dominates; opening geography, mood, aerial/drone"
+    face_allowed: false
+  - index: 1
+    code: FS
+    name: "Full Shot"
+    purpose: "Head to toe; posture, body language, subject-to-space relationship"
+    face_allowed: false
+  - index: 2
+    code: MS
+    name: "Medium Shot"
+    purpose: "Head to waist/thighs; dialogue blocking, handling objects, daily action"
+    face_allowed: false
+  - index: 3
+    code: MCU
+    name: "Medium Close-Up"
+    purpose: "Head to chest; bridging frame, shoulder framing, non-facial posture/silhouette"
+    face_allowed: false
+  - index: 4
+    code: CU
+    name: "Close-Up"
+    purpose: "Face/shoulders or key object; emotional turns, spoken dialogue, facial expressions"
+    face_allowed: true
+  - index: 5
+    code: ECU
+    name: "Extreme Close-Up"
+    purpose: "Eyes, lips, button, texture; maximum tension; max 1-2 per scene"
+    face_allowed: true
+
+universal_rules:
+  adjacent_shot_steps: "Prefer adjacent ladder steps (delta <= 1, e.g., LS->FS->MS or MS->MCU->CU). Jumping 2+ levels on the same subject requires a cutaway or transition."
+  eye_level_baseline: "Default to eye_level for ~80% of shots. Only use low_angle, high_angle, overhead, or dutch_angle when story power/space demands it."
+  thirty_degree_rule: "When cutting to a different shot size of the same subject, shift camera azimuth by at least 30 degrees to prevent jump cuts."
+  one_eighty_degree_rule: "In multi-character scenes, lock all cameras to one side of the axis connecting subjects. Never invert left/right eyelines across cuts."
+  optical_separation_default: "On MCU, CU, and ECU shots, default to mid-telephoto lens compression with wide-aperture shallow background blur."
+
+minimax_h3_abilities:
+  face_shot_distance_law: "A face shot (visible facial features, eyes, lips, expressions) can ONLY appear in close-ups (CU) and extreme close-ups (ECU), or medium close-ups when framed tight on the face. In ELS_LS, FS, and MS shots, NEVER describe facial features or front faces unless pushing in toward the face; use rear three-quarter, back-of-head, silhouette, visor/hat/hair occlusion, or full-body posture."
+  micro_expression_beat_structure: "Write micro-expressions as a single 4-part transition: baseline (composed face, steady gaze, relaxed shoulders) -> trigger (brief pause, noticing or hearing an event) -> reaction (softened eyes, lower eyelids lifting slightly, one corner of the mouth almost turning up) -> settle (soft exhale, returning to composure). Never issue separate, competing instructions for eyebrows, eyes, nose, jaw, and lips at once; focus on ONE transition supported by breathing, posture, and gaze."
+  micro_expression_syntax: "Specify every micro-expression via body part x action x direction x magnitude x speed x timing in order (e.g., 'her gaze stays locked steady, the left corner of her mouth lifts slowly and gently with very small magnitude while her eyes remain calm and unsmiling; after holding for half a beat, her jaw rises slowly and the expression holds through to the end'). Never use vague shorthand like 'she smirks'."
+  micro_expression_emotion_bank: "Break emotions into mouth corners and lips + gaze and eyebrows + facial state: happy = mouth corners slowly turning up, softened gaze; aggrieved = mouth corners pressing down gently, eyes gradually welling up; nervous = lips lightly pressed together, gaze briefly darting away."
+  micro_expression_density_cap: "Never cram more than 2-3 expression beats into one shot (cramming causes frozen, nearly motionless faces); keep 1 micro-expression beat per close-up shot and split >2-3 beats across separate close-up/medium close-up shots. Wide establishing shots must push in toward the face or hand off to a separate close-up shot."
+  duration_not_frames: "Always configure timing via segment duration in seconds (duration_s), never frame counts; PIKA H3 ComfyUI workflows derive 17k+5 discrete frames automatically from duration_s."
+  segment_duration_bounds: "Every video segment MUST be strictly between 4.0s and 10.0s (5.0s strict clamp for FL2V commercial packshots)."
+  single_vector_motion: "Limit every 4-10s clip to at most ONE camera trajectory vector and ONE primary subject action."
+  no_negated_nouns: "Never write negative noun phrases (e.g., 'no face', 'no vehicle', 'no dials') inside positive scene descriptions; MiniMax-H3 renders every noun it reads."
+
+prompt_hygiene:
+  - "Never output skill IDs (sp_*, cg_*, lo_*, er_*, h3_*), rule names ('180-degree rule', '30-degree rule'), or acronyms ('OTS', 'ECU', 'MCU', 'ELS', 'FS', 'MS') inside visual prompt text."
+  - "Translate every technique into concrete physical framing, gaze direction, light behavior, and observable movement."
+  - "Keep audio strictly diegetic (room tone, foley, speech). Set non_diegetic_music to N/A."

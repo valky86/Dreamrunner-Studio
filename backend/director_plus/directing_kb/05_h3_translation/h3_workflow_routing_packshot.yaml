@@ -1,0 +1,23 @@
+id: h3_workflow_routing_packshot
+category: h3_translation
+title: "Workflow Routing & Face-Distance Law (MiniMax-H3)"
+intent: "Route cast refs to T2V/R2V/I2V/FL2V, clamp durations to 4.0s-10.0s, and restrict faces to CU/ECU."
+grammar_arc:
+  - phase: routing_law
+    shot_size: ANY
+    angle: ANY
+    movement: ANY
+    duration_hint_s: [4.0, 10.0]
+    framing: "Face shots appear strictly in CU and ECU; wider shots use rear/silhouette/posture framing. Durations strictly 4.0s-10.0s (5.0s FL2V)."
+adaptation_rules:
+  - "0 cast refs -> T2V; 1+ cast refs -> R2V (<Subject 1>, <Subject 2>); closing ad packshot -> 5.0s FL2V."
+hard_constraints:
+  enforce_fl2v_final_shot: false
+  face_only_in_cu_ecu: true
+h3_visual_translation:
+  prefer:
+    - "Bind referenced characters via <Subject 1> / <Subject 2> and describe faces only in CU/ECU shots."
+  avoid:
+    - "Never describe detailed eyes, lips, or front facial expressions in ELS_LS, FS, MS, or MCU shots."
+  diegetic_sound_hooks:
+    - "Pure diegetic room tone, foley, and <d>[Language] ...</d> dialogue with non_diegetic_music set to N/A."

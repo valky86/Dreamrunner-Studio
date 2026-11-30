@@ -1,0 +1,22 @@
+id: lo_telephoto_bokeh
+category: lighting_optics
+title: "Mid-Telephoto Compression & Shallow Bokeh"
+intent: "Isolate subjects cleanly against busy real-world backgrounds using shallow depth of field."
+grammar_arc:
+  - phase: telephoto_isolation
+    shot_size: CU
+    angle: eye_level
+    movement: static
+    duration_hint_s: [4.5, 7.0]
+    framing: "Compressed mid-telephoto perspective with wide-aperture shallow depth of field melting background clutter into soft bokeh."
+adaptation_rules:
+  - "Always active on CU and ECU shots; keep wide establishing shots deeper in focus."
+hard_constraints:
+  min_azimuth_shift_deg: 30
+h3_visual_translation:
+  prefer:
+    - "Mid-telephoto lens compression, wide-aperture shallow depth of field, softly blurred background circles while focal details remain crisp."
+  avoid:
+    - "Never render hyper-sharp cluttered backgrounds behind close-up faces."
+  diegetic_sound_hooks:
+    - "Intimate close-mic natural voice presence and soft foreground foley."

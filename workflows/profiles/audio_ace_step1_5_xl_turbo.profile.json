@@ -1,0 +1,124 @@
+{
+  "schema_version": 1,
+  "workflow_name": "audio_ace_step1_5_xl_turbo",
+  "format": "api_prompt",
+  "api_ready": true,
+  "engine_family": "ace_step",
+  "detected_slot": "music",
+  "inputs": {
+    "positive_prompt": {
+      "node_id": "94",
+      "field": "tags",
+      "class_type": "TextEncodeAceStepAudio1.5",
+      "title": "TextEncodeAceStepAudio1.5",
+      "confidence": "high",
+      "reason": "Music tags on TextEncodeAceStepAudio1.5"
+    },
+    "lyrics": {
+      "node_id": "94",
+      "field": "lyrics",
+      "class_type": "TextEncodeAceStepAudio1.5",
+      "title": "TextEncodeAceStepAudio1.5",
+      "confidence": "high",
+      "reason": "Lyrics input on TextEncodeAceStepAudio1.5"
+    },
+    "bpm": {
+      "node_id": "94",
+      "field": "bpm",
+      "class_type": "TextEncodeAceStepAudio1.5",
+      "title": "TextEncodeAceStepAudio1.5",
+      "confidence": "high",
+      "reason": "BPM on TextEncodeAceStepAudio1.5"
+    },
+    "duration_s": {
+      "node_id": "94",
+      "field": "duration",
+      "class_type": "TextEncodeAceStepAudio1.5",
+      "title": "TextEncodeAceStepAudio1.5",
+      "confidence": "high",
+      "reason": "Audio duration on TextEncodeAceStepAudio1.5"
+    },
+    "keyscale": {
+      "node_id": "94",
+      "field": "keyscale",
+      "class_type": "TextEncodeAceStepAudio1.5",
+      "title": "TextEncodeAceStepAudio1.5",
+      "confidence": "high",
+      "reason": "Key signature on TextEncodeAceStepAudio1.5"
+    },
+    "seed": {
+      "node_id": "109",
+      "field": "value",
+      "class_type": "PrimitiveInt",
+      "title": "Int (Seed)",
+      "confidence": "high",
+      "reason": "Linked to KSampler.seed"
+    },
+    "audio_seconds": {
+      "node_id": "98",
+      "field": "seconds",
+      "class_type": "EmptyAceStep1.5LatentAudio",
+      "title": "Empty Ace Step 1.5 Latent Audio",
+      "confidence": "high",
+      "reason": "ACE-Step latent duration"
+    }
+  },
+  "outputs": {
+    "primary": {
+      "node_id": "111",
+      "class_type": "SaveAudioAdvanced",
+      "title": "Save Audio (Advanced)",
+      "kind": "audio"
+    },
+    "all": [
+      {
+        "node_id": "111",
+        "class_type": "SaveAudioAdvanced",
+        "title": "Save Audio (Advanced)",
+        "kind": "audio"
+      }
+    ]
+  },
+  "required_models": [
+    {
+      "node_id": "104",
+      "class_type": "UNETLoader",
+      "input": "unet_name",
+      "model_file": "acestep_v1.5_xl_turbo_bf16.safetensors"
+    },
+    {
+      "node_id": "105",
+      "class_type": "DualCLIPLoader",
+      "input": "clip_name1",
+      "model_file": "qwen_0.6b_ace15.safetensors"
+    },
+    {
+      "node_id": "105",
+      "class_type": "DualCLIPLoader",
+      "input": "clip_name2",
+      "model_file": "qwen_4b_ace15.safetensors"
+    },
+    {
+      "node_id": "106",
+      "class_type": "VAELoader",
+      "input": "vae_name",
+      "model_file": "ace_1.5_vae.safetensors"
+    }
+  ],
+  "node_types": [
+    "ConditioningZeroOut",
+    "DualCLIPLoader",
+    "EmptyAceStep1.5LatentAudio",
+    "KSampler",
+    "ModelSamplingAuraFlow",
+    "PrimitiveInt",
+    "SaveAudioAdvanced",
+    "TextEncodeAceStepAudio1.5",
+    "UNETLoader",
+    "VAEDecodeAudio",
+    "VAELoader"
+  ],
+  "node_count": 11,
+  "warnings": [],
+  "source_path": "workflows/audio_ace_step1_5_xl_turbo.json"
+}

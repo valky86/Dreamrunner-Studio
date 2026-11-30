@@ -1,0 +1,122 @@
+{
+  "schema_version": 1,
+  "workflow_name": "video_pika_h3_flex_fl2va",
+  "format": "api_prompt",
+  "api_ready": true,
+  "engine_family": "pika_minimax_h3",
+  "detected_slot": "fl2v",
+  "inputs": {
+    "positive_prompt": {
+      "node_id": "140:131",
+      "field": "prompt",
+      "class_type": "MiniMaxH3ImageToVideo",
+      "title": "MiniMax H3 Image to Video",
+      "confidence": "high",
+      "reason": "Direct prompt input on MiniMaxH3ImageToVideo"
+    },
+    "seed": {
+      "node_id": "140:129",
+      "field": "noise_seed",
+      "class_type": "RandomNoise",
+      "title": "RandomNoise",
+      "confidence": "high",
+      "reason": "RandomNoise.noise_seed"
+    },
+    "duration_s": {
+      "node_id": "140:133",
+      "field": "value",
+      "class_type": "PrimitiveFloat",
+      "title": "Float (duration)",
+      "confidence": "high",
+      "reason": "Duration float primitive"
+    },
+    "first_frame": {
+      "node_id": "148",
+      "field": "image",
+      "class_type": "LoadImage",
+      "title": "First frame",
+      "confidence": "high",
+      "reason": "Traced from MiniMaxH3ImageToVideo.first_frame"
+    },
+    "last_frame": {
+      "node_id": "147",
+      "field": "image",
+      "class_type": "LoadImage",
+      "title": "Last frame (Picture 2)",
+      "confidence": "high",
+      "reason": "Traced from MiniMaxH3ImageToVideo.last_frame"
+    }
+  },
+  "outputs": {
+    "primary": {
+      "node_id": "92",
+      "class_type": "SaveVideo",
+      "title": "Save Video",
+      "kind": "video"
+    },
+    "all": [
+      {
+        "node_id": "92",
+        "class_type": "SaveVideo",
+        "title": "Save Video",
+        "kind": "video"
+      }
+    ]
+  },
+  "required_models": [
+    {
+      "node_id": "140:119",
+      "class_type": "VAELoader",
+      "input": "vae_name",
+      "model_file": "minimax_h3_video_vae_int8_convrot.safetensors"
+    },
+    {
+      "node_id": "140:120",
+      "class_type": "VAELoader",
+      "input": "vae_name",
+      "model_file": "minimax_h3_audio_vae_fp32.safetensors"
+    },
+    {
+      "node_id": "140:127",
+      "class_type": "UNETLoader",
+      "input": "unet_name",
+      "model_file": "minimax_h3_fl2va_pruned_int8_convrot.safetensors"
+    },
+    {
+      "node_id": "140:128",
+      "class_type": "CLIPLoader",
+      "input": "clip_name",
+      "model_file": "qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors"
+    },
+    {
+      "node_id": "140:134",
+      "class_type": "LoraLoaderModelOnly",
+      "input": "lora_name",
+      "model_file": "pika_h3_flex_fl2va_v1_bf16.safetensors"
+    }
+  ],
+  "node_types": [
+    "BasicGuider",
+    "CLIPLoader",
+    "ComfyMathExpression",
+    "CreateVideo",
+    "GetImageSize",
+    "KSamplerSelect",
+    "LoadImage",
+    "LoraLoaderModelOnly",
+    "ManualSigmas",
+    "MiniMaxH3ImageToVideo",
+    "PrimitiveFloat",
+    "PrimitiveInt",
+    "RandomNoise",
+    "SamplerCustomAdvanced",
+    "SaveVideo",
+    "UNETLoader",
+    "VAEDecode",
+    "VAEDecodeAudio",
+    "VAELoader"
+  ],
+  "node_count": 24,
+  "warnings": [],
+  "source_path": "workflows/video_pika_h3_flex_fl2va.json"
+}

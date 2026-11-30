@@ -1,0 +1,24 @@
+id: cg_unsettling_tension
+category: camera_grammar
+title: "Unsettling Tension (Restrained Tilt / Vertigo)"
+intent: "Express psychological fracture or peak shock with a restrained Dutch tilt or single dolly zoom."
+grammar_arc:
+  - phase: tension_accent
+    shot_size: CU
+    angle: dutch_angle
+    movement: static
+    duration_hint_s: [4.0, 5.5]
+    framing: "Subtly canted horizon tilted 10 degrees right on peak conflict, tightening on the subject."
+adaptation_rules:
+  - "Use dutch_angle only on emotion_level >= 4; cap at 1 per scene."
+  - "Use dolly_zoom at most once across an entire production."
+hard_constraints:
+  max_dutch_in_scene: 1
+  max_simultaneous_vectors: 1
+h3_visual_translation:
+  prefer:
+    - "Subtly canted horizon tilted 10 degrees right creating quiet visual unease."
+  avoid:
+    - "Never use extreme 45-degree spins or apply Dutch tilt to calm everyday scenes."
+  diegetic_sound_hooks:
+    - "Low electrical hum, heartbeat-quiet silence, sharp metallic click."

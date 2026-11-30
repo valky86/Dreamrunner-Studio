@@ -1,0 +1,24 @@
+id: h3_single_vector_motion
+category: h3_translation
+title: "Single-Vector Camera & Motion Law (MiniMax-H3)"
+intent: "Prevent diffusion warping and erratic camera wobble inside 4.0s-10.0s MiniMax-H3 clips."
+grammar_arc:
+  - phase: motion_constraint
+    shot_size: ANY
+    angle: ANY
+    movement: ANY
+    duration_hint_s: [4.0, 10.0]
+    framing: "Limit every generated clip to at most ONE camera trajectory vector and ONE primary subject action."
+adaptation_rules:
+  - "Split compound movements across adjacent shots instead of cramming orbit + crane + push into one clip."
+  - "Always parameterize clips in seconds (4.0s-10.0s duration_s), never raw frame counts."
+hard_constraints:
+  max_simultaneous_vectors: 1
+  face_only_in_cu_ecu: true
+h3_visual_translation:
+  prefer:
+    - "Quantify single steady camera motion: 'slow steady forward glide' or 'locked stationary frame'."
+  avoid:
+    - "Never combine conflicting moves in one clip (e.g., orbiting right while craning up and zooming)."
+  diegetic_sound_hooks:
+    - "Match foley cadence strictly to the single movement speed."

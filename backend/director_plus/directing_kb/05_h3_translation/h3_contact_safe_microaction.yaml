@@ -1,0 +1,22 @@
+id: h3_contact_safe_microaction
+category: h3_translation
+title: "Contact-Safe Micro-Actions (MiniMax-H3)"
+intent: "Prevent melted finger anatomy during close-up prop handling by describing physical contact evidence."
+grammar_arc:
+  - phase: contact_surface
+    shot_size: CU
+    angle: ANY
+    movement: ANY
+    duration_hint_s: [4.0, 7.0]
+    framing: "Describe sleeve cuffs, tool tips, surface contact points, and cast shadows rather than finger bending."
+adaptation_rules:
+  - "Auto-attached whenever a scene contains CU/ECU object interaction, hands, tools, or product handling."
+hard_constraints:
+  max_simultaneous_vectors: 1
+h3_visual_translation:
+  prefer:
+    - "Describe contact points and material feedback: 'tweezers placing a tiny brass gear cleanly onto the watch plate with crisp contact shadow'."
+  avoid:
+    - "Never write anatomical finger descriptions like 'index finger and thumb curled while pinky is extended'."
+  diegetic_sound_hooks:
+    - "Crisp porcelain tap, metallic click, paper rustle."

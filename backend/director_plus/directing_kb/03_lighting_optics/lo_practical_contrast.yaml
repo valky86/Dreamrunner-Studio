@@ -1,0 +1,22 @@
+id: lo_practical_contrast
+category: lighting_optics
+title: "Motivated Practical Warm-Cool Contrast"
+intent: "Give indoor, evening, and craft scenes tactile cinema depth via visible practical light sources."
+grammar_arc:
+  - phase: practical_contrast
+    shot_size: ANY
+    angle: ANY
+    movement: ANY
+    duration_hint_s: [4.0, 10.0]
+    framing: "Warm tungsten or amber key light motivated by an in-scene lamp or neon balanced against cool slate-blue shadow fill."
+adaptation_rules:
+  - "Preserve the exact key-light side across every shot in the scene for spatial continuity."
+hard_constraints:
+  min_azimuth_shift_deg: 30
+h3_visual_translation:
+  prefer:
+    - "Warm amber glow from a brass desk lamp illuminating one side of the subject against cool evening slate-blue background shadows."
+  avoid:
+    - "Avoid abstract color buzzwords without naming the physical lamp, neon, or window."
+  diegetic_sound_hooks:
+    - "Low electrical hum of a warm lamp, quiet evening interior ambience."

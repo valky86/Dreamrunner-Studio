@@ -1,0 +1,37 @@
+id: sp_action_link
+category: scene_pattern
+title: "Action Link (Hands-On Craft & Object Sequence)"
+intent: "Guide the viewer through tactile steps of craft or physical operation without jump cuts or melted fingers."
+grammar_arc:
+  - phase: step_one
+    shot_size: CU
+    angle: overhead
+    movement: static
+    duration_hint_s: [4.0, 5.5]
+    framing: "Close-up on hands/tool contact surface initiating the physical step with clear surface shadows."
+  - phase: step_two
+    shot_size: CU
+    angle: eye_level
+    movement: pan_tilt
+    duration_hint_s: [4.0, 6.0]
+    framing: "Close-up shifted at least 35 degrees horizontally showing the material responding to the tool."
+  - phase: step_result
+    shot_size: ECU
+    angle: eye_level
+    movement: push_in
+    duration_hint_s: [4.0, 5.5]
+    framing: "Extreme close-up on the completed physical detail, surface sheen, or locking mechanism."
+adaptation_rules:
+  - "Maintain at least 35 degrees azimuth shift between consecutive CU steps."
+  - "Focus strictly on contact surfaces, tools, and cast shadows rather than finger anatomy."
+hard_constraints:
+  min_azimuth_shift_deg: 35
+  max_ecu_in_scene: 2
+  face_only_in_cu_ecu: true
+h3_visual_translation:
+  prefer:
+    - "Describe physical contact points, sleeve cuffs, tool tips, and material feedback."
+  avoid:
+    - "Avoid describing individual finger curls or multi-finger choreography."
+  diegetic_sound_hooks:
+    - "Crisp metallic clicks, brushing bristles, wood scraping, or pouring liquid."

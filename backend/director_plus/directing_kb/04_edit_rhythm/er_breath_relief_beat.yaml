@@ -1,0 +1,22 @@
+id: er_breath_relief_beat
+category: edit_rhythm
+title: "Breath & Relief Beat (Post-Climax Decompression)"
+intent: "Insert a quiet 4.5s-5.5s ambient hold after intense moments so pacing breathes naturally."
+grammar_arc:
+  - phase: relief_hold
+    shot_size: MS
+    angle: eye_level
+    movement: static
+    duration_hint_s: [4.5, 5.5]
+    framing: "Unrushed quiet hold on settling dust, swaying curtains, or a calm environment surface after climax."
+adaptation_rules:
+  - "Insert immediately after emotion_level == 5 beats before starting a new scene."
+hard_constraints:
+  max_simultaneous_vectors: 0
+h3_visual_translation:
+  prefer:
+    - "Quiet unhurried stationary frame as steam settles and ambient light lingers on the room."
+  avoid:
+    - "Never rush into fast camera movement immediately after an emotional climax."
+  diegetic_sound_hooks:
+    - "Deep quiet exhale, lingering room tone, distant chime."

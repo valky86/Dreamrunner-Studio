@@ -1,0 +1,44 @@
+id: sp_product_hero_ad
+category: scene_pattern
+title: "Commercial Hero Product Ad (80/20 Reveal & Packshot)"
+intent: "Build sensory human atmosphere first, then resolve with a distortion-free 5.0s FL2V hero packshot."
+grammar_arc:
+  - phase: sensory_atmosphere
+    shot_size: MS
+    angle: eye_level
+    movement: tracking
+    duration_hint_s: [4.5, 6.5]
+    framing: "Relatable human atmosphere and lifestyle context; subject seen from side/rear posture without branded packaging."
+  - phase: craft_detail
+    shot_size: CU
+    angle: low_angle
+    movement: orbit
+    duration_hint_s: [4.5, 6.0]
+    framing: "Tight close-up highlighting material craftsmanship, light glints, steam, or tactile texture."
+  - phase: hero_macro
+    shot_size: ECU
+    angle: eye_level
+    movement: push_in
+    duration_hint_s: [4.0, 5.5]
+    framing: "Extreme close-up on key design surface, droplet, or texture before final reveal."
+  - phase: hero_packshot
+    shot_size: CU
+    angle: low_angle
+    movement: pull_out
+    duration_hint_s: [5.0, 5.0]
+    framing: "Pristine closing hero packshot centered cleanly on a studio/surface plinth, anchored for 5.0s FL2V."
+adaptation_rules:
+  - "Restrict physical branded packaging strictly to the final 5.0s FL2V hero_packshot beat."
+  - "Earlier beats build emotional desire and sensory context."
+hard_constraints:
+  min_azimuth_shift_deg: 30
+  max_ecu_in_scene: 1
+  enforce_fl2v_final_shot: true
+  face_only_in_cu_ecu: true
+h3_visual_translation:
+  prefer:
+    - "Keep product centered with crisp specular edge highlights and clean uncluttered backdrop."
+  avoid:
+    - "Never place distorted typography or branded packaging in fast-moving story cuts."
+  diegetic_sound_hooks:
+    - "Crisp glass/metal resonance, subtle pour, soft studio room tone."

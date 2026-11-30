@@ -1,0 +1,44 @@
+id: sp_dialogue_civil
+category: scene_pattern
+title: "Civil Dialogue (Over-Shoulder & Reaction Singles)"
+intent: "Maintain warm spatial connection and shared presence during cooperative two-person conversation."
+grammar_arc:
+  - phase: establish_two_shot
+    shot_size: MS
+    angle: eye_level
+    movement: static
+    duration_hint_s: [4.5, 6.0]
+    framing: "Balanced two-shot showing both characters in three-quarter rear or side profile framing, establishing seating geometry."
+  - phase: speaker_a
+    shot_size: CU
+    angle: eye_level
+    movement: static
+    duration_hint_s: [4.5, 6.5]
+    framing: "Close-up of Speaker A framed past the listener's soft-focus foreground shoulder occupying ~25% of frame edge."
+  - phase: speaker_b
+    shot_size: CU
+    angle: eye_level
+    movement: static
+    duration_hint_s: [4.5, 6.5]
+    framing: "Reverse close-up of Speaker B framed past Speaker A's blurred foreground shoulder, preserving consistent screen gaze."
+  - phase: warm_reaction
+    shot_size: CU
+    angle: eye_level
+    movement: push_in
+    duration_hint_s: [4.0, 5.5]
+    framing: "Tight close-up on the reacting character's subtle nod or quiet smile with creamy background bokeh."
+adaptation_rules:
+  - "Keep foreground shoulder framing soft-focus along the frame edge throughout civil exchange."
+  - "All spoken dialogue and facial expressions are captured on CU frames using one baseline -> trigger -> reaction -> settle beat per shot (max 2-3 beats; split larger arcs across shots)."
+hard_constraints:
+  lock_180_axis: true
+  min_azimuth_shift_deg: 30
+  max_ecu_in_scene: 1
+  face_only_in_cu_ecu: true
+h3_visual_translation:
+  prefer:
+    - "State explicit screen position and gaze: 'Subject 1 on left third looking right past an out-of-focus foreground shoulder'; decompose reactions into mouth corners and lips + gaze and eyebrows + facial state with body part x action x direction x magnitude x speed x timing."
+  avoid:
+    - "Never use acronyms like OTS or 180-degree rule in prompt prose, and never cram multiple competing facial-part instructions into one CU."
+  diegetic_sound_hooks:
+    - "Natural room tone, porcelain clink, gentle chair shift between lines."

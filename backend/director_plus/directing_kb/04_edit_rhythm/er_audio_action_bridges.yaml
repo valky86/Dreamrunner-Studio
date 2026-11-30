@@ -1,0 +1,22 @@
+id: er_audio_action_bridges
+category: edit_rhythm
+title: "Action-on-Cut & Diegetic Audio Bridges"
+intent: "End shots mid-gesture and seed clean diegetic foley hooks for energetic FFmpeg assembly."
+grammar_arc:
+  - phase: action_bridge
+    shot_size: ANY
+    angle: eye_level
+    movement: ANY
+    duration_hint_s: [4.0, 6.5]
+    framing: "End the shot mid-gesture as a physical sound cues the incoming cut."
+adaptation_rules:
+  - "Describe physical start and end states clearly so cut points carry forward kinetic momentum."
+hard_constraints:
+  max_simultaneous_vectors: 1
+h3_visual_translation:
+  prefer:
+    - "Describe concrete start-to-end physical progression with crisp leading/trailing foley."
+  avoid:
+    - "Avoid letting every shot freeze into a static pose before the cut."
+  diegetic_sound_hooks:
+    - "Door latch click, cup touching saucer, crisp footstep landing."

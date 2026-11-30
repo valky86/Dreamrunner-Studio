@@ -1,0 +1,43 @@
+id: sp_power_shift
+category: scene_pattern
+title: "Power Shift (Low-to-High Angle Contrast)"
+intent: "Visualize shifting dominance, awe, or vulnerability through deliberate camera height contrast."
+grammar_arc:
+  - phase: neutral_baseline
+    shot_size: MS
+    angle: eye_level
+    movement: static
+    duration_hint_s: [4.5, 6.0]
+    framing: "Neutral eye-level medium two-shot establishing equal spatial footing."
+  - phase: ascendant_low
+    shot_size: CU
+    angle: low_angle
+    movement: push_in
+    duration_hint_s: [4.5, 6.0]
+    framing: "Camera positioned low below chest height looking upward at the dominant figure's strong silhouette and gaze."
+  - phase: yielding_high
+    shot_size: CU
+    angle: high_angle
+    movement: static
+    duration_hint_s: [4.5, 6.0]
+    framing: "Elevated vantage looking gently downward at the subdued character."
+  - phase: decisive_turn
+    shot_size: CU
+    angle: eye_level
+    movement: static
+    duration_hint_s: [4.0, 5.5]
+    framing: "Return to eye-level close-up as the power balance settles."
+adaptation_rules:
+  - "Override the 80% eye-level baseline intentionally on beats 2 and 3, then return to neutral."
+hard_constraints:
+  lock_180_axis: true
+  min_azimuth_shift_deg: 30
+  max_ecu_in_scene: 1
+  face_only_in_cu_ecu: true
+h3_visual_translation:
+  prefer:
+    - "Specify camera height physically: 'camera near waist height angled upward' vs 'elevated angle looking down'."
+  avoid:
+    - "Avoid exaggerated extreme wide-angle lens distortion on close faces."
+  diegetic_sound_hooks:
+    - "Heavy resonant footsteps, floorboards creaking, tense quiet room air."

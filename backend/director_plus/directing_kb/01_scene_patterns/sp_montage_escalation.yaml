@@ -1,0 +1,43 @@
+id: sp_montage_escalation
+category: scene_pattern
+title: "Montage Escalation (Rhythmic Build)"
+intent: "Compress preparation, training, or musical chorus momentum by tightening shot scale and clip pacing."
+grammar_arc:
+  - phase: wide_momentum
+    shot_size: FS
+    angle: eye_level
+    movement: tracking
+    duration_hint_s: [5.0, 6.5]
+    framing: "Full shot capturing rhythmic forward motion through the environment in side or rear profile."
+  - phase: mid_drive
+    shot_size: MS
+    angle: low_angle
+    movement: tracking
+    duration_hint_s: [4.5, 5.5]
+    framing: "Medium waist-up shot emphasizing energetic torso, arm, or equipment motion."
+  - phase: tight_intensity
+    shot_size: CU
+    angle: eye_level
+    movement: push_in
+    duration_hint_s: [4.0, 4.8]
+    framing: "Tight close-up capturing focused determination, sweat/rain sheen, or peak musical phrasing."
+  - phase: apex_detail
+    shot_size: ECU
+    angle: eye_level
+    movement: static
+    duration_hint_s: [4.0, 4.5]
+    framing: "Extreme close-up on eyes or decisive impact detail at peak momentum."
+adaptation_rules:
+  - "Clip durations tighten from ~6.0s down toward ~4.0s as emotion_level rises."
+  - "Align cut timings to musical sections or lyric timeline when present."
+hard_constraints:
+  min_azimuth_shift_deg: 30
+  max_ecu_in_scene: 1
+  face_only_in_cu_ecu: true
+h3_visual_translation:
+  prefer:
+    - "Keep one dominant forward directional motion cue per clip so fast cuts feel propulsive."
+  avoid:
+    - "Never stack conflicting camera directions inside a single 4s clip."
+  diegetic_sound_hooks:
+    - "Rhythmic footsteps, heavy exhale, crisp mechanical latch or impact."

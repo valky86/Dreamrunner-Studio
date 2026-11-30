@@ -1,0 +1,22 @@
+id: cg_static_observational
+category: camera_grammar
+title: "Static Observational Tripod"
+intent: "Let internal subject motion, light drift, and architectural geometry carry drama on a locked tripod."
+grammar_arc:
+  - phase: locked_frame
+    shot_size: ANY
+    angle: eye_level
+    movement: static
+    duration_hint_s: [4.5, 8.0]
+    framing: "Completely stationary tripod composition aligned with architectural verticals; motion comes from subject and atmosphere."
+adaptation_rules:
+  - "Ideal for tea ceremonies, quiet drama, craft observation, and poetic stillness."
+hard_constraints:
+  max_simultaneous_vectors: 0
+h3_visual_translation:
+  prefer:
+    - "Completely stationary tripod camera; only the subject's hands, fabric, and rising steam move inside the frame."
+  avoid:
+    - "Never add camera push-in, drift, or handheld sway when static observational is selected."
+  diegetic_sound_hooks:
+    - "Steady room tone, clock tick, kettle simmer, or soft wind."

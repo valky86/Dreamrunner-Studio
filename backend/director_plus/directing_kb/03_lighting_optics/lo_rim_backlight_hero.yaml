@@ -1,0 +1,22 @@
+id: lo_rim_backlight_hero
+category: lighting_optics
+title: "Crisp Rim & Backlight Hero Separation"
+intent: "Carve luminous edge highlights around silhouettes, steam, hair, or luxury products."
+grammar_arc:
+  - phase: rim_separation
+    shot_size: ANY
+    angle: ANY
+    movement: ANY
+    duration_hint_s: [4.0, 10.0]
+    framing: "Strong rear three-quarter backlight tracing crisp luminous rim highlights along edges, hair, steam, or product contours."
+adaptation_rules:
+  - "Pair with clean dark or atmospheric backgrounds so specular edges pop."
+hard_constraints:
+  min_azimuth_shift_deg: 30
+h3_visual_translation:
+  prefer:
+    - "Warm late-afternoon sun or studio rim light positioned behind the subject, tracing a bright luminous outline along shoulders and rising steam."
+  avoid:
+    - "Avoid harsh blown-out white glare washing out product textures."
+  diegetic_sound_hooks:
+    - "Crisp studio or golden-hour outdoor air, subtle breeze."

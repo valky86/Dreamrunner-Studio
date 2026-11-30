@@ -1,0 +1,163 @@
+version: "1.0"
+selection_budget:
+  scene_pattern: 1
+  lighting_optics: 1
+  camera_grammar: "0..1"
+  edit_rhythm: "0..1"
+  h3_translation: "auto"
+
+cards:
+  # ── 01. SCENE PATTERNS (10) ──────────────────────────────────────────
+  - id: sp_character_intro
+    category: scene_pattern
+    when_to_use: "Introducing a character, location, or calm everyday routine in a classic 3-beat arc."
+    triggers: [opening, daily_life, solo_character, establishing]
+    conflicts_with: []
+
+  - id: sp_dialogue_civil
+    category: scene_pattern
+    when_to_use: "Standard two-person conversation, interview, or cooperative exchange without emotional rupture."
+    triggers: [dialogue, interview, two_characters, friendly_talk]
+    conflicts_with: [sp_dialogue_tension_break]
+
+  - id: sp_dialogue_tension_break
+    category: scene_pattern
+    when_to_use: "Two-person dialogue that starts civil and fractures into conflict, betrayal, or emotional distance."
+    triggers: [argument, breakup, confrontation_dialogue, emotional_turn]
+    conflicts_with: [sp_dialogue_civil]
+
+  - id: sp_action_link
+    category: scene_pattern
+    when_to_use: "Tight sequence of hands-on craft, object manipulation, cooking, or physical steps inside one scene."
+    triggers: [craft, working_hands, process_steps, detail_sequence]
+    conflicts_with: []
+
+  - id: sp_cutaway_bridge
+    category: scene_pattern
+    when_to_use: "2-3 wordless ambient/detail shots to pass time, shift locations, or breathe emotionally."
+    triggers: [time_passage, scene_change, mood_bridge, empty_shots]
+    conflicts_with: [cg_unsettling_tension]
+
+  - id: sp_product_hero_ad
+    category: scene_pattern
+    when_to_use: "Commercial product showcase progressing from hero orbit to macro texture and clean packshot close."
+    triggers: [commercial, ad, product_showcase, packshot, luxury_item]
+    conflicts_with: [sp_vlog_travel]
+
+  - id: sp_vlog_travel
+    category: scene_pattern
+    when_to_use: "First-person/documentary travel, street walk, lifestyle diary, or direct-to-camera storytelling."
+    triggers: [vlog, travel, documentary, street_walk, talking_to_camera]
+    conflicts_with: [sp_product_hero_ad, cg_static_observational]
+
+  - id: sp_reveal_discovery
+    category: scene_pattern
+    when_to_use: "Withholding a subject, room, or twist briefly behind foreground elements before unveiling it."
+    triggers: [reveal, arrival, mystery, surprise_object, entrance]
+    conflicts_with: []
+
+  - id: sp_montage_escalation
+    category: scene_pattern
+    when_to_use: "Compressing training, preparation, music-video chorus, or rising momentum synced to BPM/lyrics."
+    triggers: [montage, music_video_chorus, training, rising_energy, lyric_sync]
+    conflicts_with: [cg_static_observational, er_breath_relief_beat]
+
+  - id: sp_power_shift
+    category: scene_pattern
+    when_to_use: "Visualizing shifting dominance, awe, intimidation, or vulnerability through deliberate angle contrast."
+    triggers: [power_dynamic, hero_entrance, intimidation, vulnerability, climax]
+    conflicts_with: []
+
+  # ── 02. CAMERA GRAMMAR MODIFIERS (5) ─────────────────────────────────
+  - id: cg_foreground_depth
+    category: camera_grammar
+    when_to_use: "Adding cinematic depth or voyeuristic intimacy by framing past soft-focus foreground objects."
+    triggers: [cinematic_depth, eavesdropping, cozy_interior, layered_frame]
+    conflicts_with: []
+
+  - id: cg_screen_direction
+    category: camera_grammar
+    when_to_use: "Journey, chase, or psychological momentum where left-to-right signals progress and right-to-left signals resistance."
+    triggers: [journey, walking_sequence, chase, return_home]
+    conflicts_with: []
+
+  - id: cg_static_observational
+    category: camera_grammar
+    when_to_use: "Restrained, calm, or poetic scenes where a locked tripod lets internal subject motion carry the drama."
+    triggers: [poetic, quiet_drama, meditative, architectural, minimalist]
+    conflicts_with: [sp_vlog_travel, sp_montage_escalation, er_seamless_transitions]
+
+  - id: cg_emotional_push_pull
+    category: camera_grammar
+    when_to_use: "Guiding viewer empathy via slow push-ins during realization and pull-outs for isolation or closure."
+    triggers: [realization, bittersweet, lyrical, ending_scene, emotional_arc]
+    conflicts_with: [cg_static_observational]
+
+  - id: cg_unsettling_tension
+    category: camera_grammar
+    when_to_use: "High-stakes suspense, vertigo, or psychological breakdown using restrained Dutch tilt or one dolly zoom."
+    triggers: [suspense, thriller, shock, panic, chaos]
+    conflicts_with: [sp_cutaway_bridge, lo_soft_natural_daylight]
+
+  # ── 03. LIGHTING & OPTICS (4) ────────────────────────────────────────
+  - id: lo_telephoto_bokeh
+    category: lighting_optics
+    when_to_use: "Isolating characters or hero objects against busy real-world backgrounds for an expensive film look."
+    triggers: [character_focus, portrait, messy_background, emotional_close]
+    conflicts_with: []
+
+  - id: lo_practical_contrast
+    category: lighting_optics
+    when_to_use: "Warm motivated practical lamps against cool ambient shadows for night, indoor drama, or craftsmanship."
+    triggers: [night, workshop, cafe_evening, moody, noir, intimate_interior]
+    conflicts_with: [lo_soft_natural_daylight]
+
+  - id: lo_rim_backlight_hero
+    category: lighting_optics
+    when_to_use: "Crisp edge-light separation, specular highlights, and premium silhouettes for ads, reveals, or golden hour."
+    triggers: [luxury_product, golden_hour, silhouette, dramatic_entrance, hero_shot]
+    conflicts_with: []
+
+  - id: lo_soft_natural_daylight
+    category: lighting_optics
+    when_to_use: "Honest, comfortable daily-life feel using diffused window light or open shade with gentle shadow roll-off."
+    triggers: [daytime, lifestyle, daily_life, morning, clean_vlog, honest]
+    conflicts_with: [lo_practical_contrast, cg_unsettling_tension]
+
+  # ── 04. EDIT & RHYTHM (3) ────────────────────────────────────────────
+  - id: er_seamless_transitions
+    category: edit_rhythm
+    when_to_use: "Linking consecutive scenes smoothly via whip pans, pull-out wides, or graphic/motion match cuts."
+    triggers: [high_energy_link, seamless_cut, match_cut, location_jump]
+    conflicts_with: [cg_static_observational]
+
+  - id: er_breath_relief_beat
+    category: edit_rhythm
+    when_to_use: "Inserting a quiet 4-5s ambient decompression beat immediately after an intense climax or dense dialogue."
+    triggers: [post_climax, emotional_aftermath, pacing_reset]
+    conflicts_with: [sp_montage_escalation]
+
+  - id: er_audio_action_bridges
+    category: edit_rhythm
+    when_to_use: "Ending shots mid-action and seeding clean diegetic sound hooks so FFmpeg assembly can cut with momentum."
+    triggers: [action_continuity, dialogue_overlap, snappy_edit, foley_bridge]
+    conflicts_with: []
+
+  # ── 05. H3 MODEL TRANSLATION (3 — AUTO-ATTACHED) ─────────────────────
+  - id: h3_single_vector_motion
+    category: h3_translation
+    when_to_use: "Always auto-attached to prevent multi-axis camera hallucination and geometry warping in 4-10s H3 clips."
+    triggers: [always]
+    conflicts_with: []
+
+  - id: h3_contact_safe_microaction
+    category: h3_translation
+    when_to_use: "Auto-attached whenever a scene contains CU/ECU object interaction, hands, tools, or product handling."
+    triggers: [hands, object_interaction, craft, product_detail]
+    conflicts_with: []
+
+  - id: h3_workflow_routing_packshot
+    category: h3_translation
+    when_to_use: "Auto-attached to bind cast count and hero packshots to T2V, I2V, R2V, or 5.0s FL2V ComfyUI workflows."
+    triggers: [always]
+    conflicts_with: []

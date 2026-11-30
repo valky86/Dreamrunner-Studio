@@ -1,0 +1,24 @@
+id: cg_screen_direction
+category: camera_grammar
+title: "Consistent Screen Direction"
+intent: "Maintain unbroken spatial travel direction (left-to-right for progress, right-to-left for return)."
+grammar_arc:
+  - phase: directional_travel
+    shot_size: ANY
+    angle: eye_level
+    movement: tracking
+    duration_hint_s: [4.5, 7.0]
+    framing: "Subject moves steadily along the locked horizontal screen direction across consecutive shots."
+adaptation_rules:
+  - "Keep entry and exit screen edges consistent across consecutive journey cuts."
+hard_constraints:
+  lock_180_axis: true
+  min_azimuth_shift_deg: 30
+  max_simultaneous_vectors: 1
+h3_visual_translation:
+  prefer:
+    - "Specify exact horizontal direction: 'walks steadily from frame-left toward frame-right along the wet sidewalk'."
+  avoid:
+    - "Never invert travel direction between consecutive cuts without an explicit turnaround shot."
+  diegetic_sound_hooks:
+    - "Rhythmic footsteps and passing ambient traffic matching movement direction."

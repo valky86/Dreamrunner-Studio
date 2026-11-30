@@ -1,0 +1,22 @@
+id: lo_soft_natural_daylight
+category: lighting_optics
+title: "Soft Diffused Natural Daylight"
+intent: "Provide honest, naturalistic daylight skin tones and gentle shadow roll-off."
+grammar_arc:
+  - phase: natural_daylight
+    shot_size: ANY
+    angle: ANY
+    movement: ANY
+    duration_hint_s: [4.0, 10.0]
+    framing: "Large diffused daylight source through sheer curtains or open shade with true-to-life color and gentle shadow roll-off."
+adaptation_rules:
+  - "Maintain consistent window/sun direction across consecutive shots."
+hard_constraints:
+  min_azimuth_shift_deg: 30
+h3_visual_translation:
+  prefer:
+    - "Soft diffused morning daylight streaming from a side window, gentle shadow falloff, natural true-to-life texture."
+  avoid:
+    - "Avoid neon, strobe, or heavy theatrical shadow contrast."
+  diegetic_sound_hooks:
+    - "Soft morning breeze, distant birdsong, clean daytime room tone."

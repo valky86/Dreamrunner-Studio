@@ -1,0 +1,46 @@
+id: sp_dialogue_tension_break
+category: scene_pattern
+title: "Dialogue Escalation (Shoulder Frame to Isolated Singles)"
+intent: "Shift the audience from shared intimacy to emotional alienation by dropping the foreground shoulder at conflict."
+grammar_arc:
+  - phase: establish_space
+    shot_size: MS
+    angle: eye_level
+    movement: static
+    duration_hint_s: [4.5, 6.0]
+    framing: "Balanced two-shot showing physical distance, seating geometry, and table landmarks in three-quarter posture."
+  - phase: civil_exchange
+    shot_size: CU
+    angle: eye_level
+    movement: static
+    duration_hint_s: [4.5, 6.5]
+    framing: "Close-up framed past the listener's soft-focus foreground shoulder occupying ~25% of the frame edge."
+  - phase: tension_break
+    shot_size: CU
+    angle: eye_level
+    movement: push_in
+    duration_hint_s: [5.0, 7.0]
+    framing: "Drop the foreground shoulder completely. Isolate the speaker in a clean close-up single so both characters feel separated."
+  - phase: emotional_landing
+    shot_size: ECU
+    angle: eye_level
+    movement: static
+    duration_hint_s: [4.0, 5.5]
+    framing: "Tight extreme close-up on a telling silent reaction (eyes narrowing or a hand setting a cup down sharply)."
+adaptation_rules:
+  - "Alternate civil_exchange shots before triggering tension_break on the highest-emotion line."
+  - "Never restore foreground-shoulder framing after tension_break unless characters reconcile."
+  - "Limit emotional_landing and tension_break CUs to ONE ordered micro-expression beat (baseline -> trigger -> reaction -> settle) using mouth corners/lips + gaze/eyebrows + facial state."
+hard_constraints:
+  lock_180_axis: true
+  min_azimuth_shift_deg: 35
+  max_ecu_in_scene: 1
+  max_dutch_in_scene: 0
+  face_only_in_cu_ecu: true
+h3_visual_translation:
+  prefer:
+    - "Describe foreground shoulder physically: 'out-of-focus dark coat shoulder along the lower-left edge' before cutting to isolated close-ups; specify reaction mechanics via body part x action x direction x magnitude x speed x timing (e.g., aggrieved: mouth corners pressing down gently, eyes gradually welling up; nervous: lips lightly pressed together, gaze briefly darting away)."
+  avoid:
+    - "Never write 'OTS', 'clean single', or '180-degree axis' in prompts, and never cram multiple expression transitions into one shot."
+  diegetic_sound_hooks:
+    - "Quiet room tone, sharp ceramic clink or heavy silence right before the break."

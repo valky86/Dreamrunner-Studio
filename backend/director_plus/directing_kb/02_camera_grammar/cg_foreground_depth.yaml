@@ -1,0 +1,24 @@
+id: cg_foreground_depth
+category: camera_grammar
+title: "Foreground Depth Layering"
+intent: "Create three-plane cinematic depth (soft foreground, crisp subject, soft background) without camera stunts."
+grammar_arc:
+  - phase: layered_modifier
+    shot_size: ANY
+    angle: eye_level
+    movement: pan_tilt
+    duration_hint_s: [4.5, 7.5]
+    framing: "Position a subtle, scene-motivated foreground element (doorframe edge, glass reflection, foliage, lamp shade) softly blurred along 15-20% of one frame edge."
+adaptation_rules:
+  - "Apply to 1-2 key beats per scene; applying to every shot feels cluttered."
+  - "Pair with a gentle 10-20cm lateral slide to create natural foreground parallax."
+hard_constraints:
+  min_azimuth_shift_deg: 30
+  max_simultaneous_vectors: 1
+h3_visual_translation:
+  prefer:
+    - "State optical focus plane explicitly: 'softly blurred wooden doorframe along right edge, crisp focus on subject in midground'."
+  avoid:
+    - "Never obscure the subject's eyes or key prop with foreground clutter."
+  diegetic_sound_hooks:
+    - "Subtle muffled interior ambience matching the physical barrier."

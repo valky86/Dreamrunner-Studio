@@ -1,0 +1,36 @@
+id: sp_reveal_discovery
+category: scene_pattern
+title: "Reveal & Discovery (Obstructed Foreground Clearing)"
+intent: "Withhold a subject or space briefly behind foreground framing before unveiling it with motivated motion."
+grammar_arc:
+  - phase: partial_obscured
+    shot_size: MS
+    angle: eye_level
+    movement: static
+    duration_hint_s: [4.5, 6.0]
+    framing: "Subject partially obscured behind a soft-focus doorframe, curtain, or foliage edge."
+  - phase: clearing_reveal
+    shot_size: FS
+    angle: eye_level
+    movement: pan_tilt
+    duration_hint_s: [4.5, 6.5]
+    framing: "Smooth lateral camera glide clearing the foreground obstruction to unveil the lit figure and space."
+  - phase: reaction_close
+    shot_size: CU
+    angle: eye_level
+    movement: push_in
+    duration_hint_s: [4.5, 6.0]
+    framing: "Close-up landing on the character's expression or unveiled focal object."
+adaptation_rules:
+  - "Delay clear visibility until beat 2; keep beat 1 mysterious and layered."
+hard_constraints:
+  min_azimuth_shift_deg: 30
+  max_ecu_in_scene: 1
+  face_only_in_cu_ecu: true
+h3_visual_translation:
+  prefer:
+    - "Slide smoothly past a physical foreground barrier to reveal the brightly lit midground."
+  avoid:
+    - "Do not block eyes or faces during the final CU landing."
+  diegetic_sound_hooks:
+    - "Door creak, rustling fabric, muffled ambient sound opening into clear room acoustics."

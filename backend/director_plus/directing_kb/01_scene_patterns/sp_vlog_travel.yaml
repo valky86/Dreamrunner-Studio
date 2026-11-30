@@ -1,0 +1,43 @@
+id: sp_vlog_travel
+category: scene_pattern
+title: "Vlog & Travel Diary"
+intent: "Capture energetic first-person exploration mixing organic walking motion with scenic scale and close reactions."
+grammar_arc:
+  - phase: walking_follow
+    shot_size: MS
+    angle: eye_level
+    movement: tracking
+    duration_hint_s: [4.5, 6.5]
+    framing: "Dynamic walking medium follow from rear three-quarter angle with subtle organic handheld sway along the street."
+  - phase: scenic_sweep
+    shot_size: ELS_LS
+    angle: high_angle
+    movement: pan_tilt
+    duration_hint_s: [4.5, 6.5]
+    framing: "Elevated panoramic view revealing landscape scale and architecture."
+  - phase: local_detail
+    shot_size: CU
+    angle: eye_level
+    movement: static
+    duration_hint_s: [4.0, 5.0]
+    framing: "Tactile close-up of local food, signage, or sunlight filtering through trees."
+  - phase: direct_address
+    shot_size: CU
+    angle: eye_level
+    movement: handheld
+    duration_hint_s: [4.5, 6.0]
+    framing: "Close-up direct address to camera with gentle handheld breathing and soft background bokeh."
+adaptation_rules:
+  - "Keep horizon mostly level during handheld movement to avoid diffusion warping."
+  - "Reserve visible front-facing eye contact for the CU direct_address beat."
+hard_constraints:
+  min_azimuth_shift_deg: 30
+  max_ecu_in_scene: 1
+  face_only_in_cu_ecu: true
+h3_visual_translation:
+  prefer:
+    - "Use natural walking cadence, sunlit textures, and subtle handheld breathing."
+  avoid:
+    - "Never ask for violent camera shake or detailed facial expressions in wide street shots."
+  diegetic_sound_hooks:
+    - "Footsteps on cobblestones, street chatter, gentle wind breeze."
