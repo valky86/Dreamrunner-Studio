@@ -116,7 +116,7 @@ python dreamrunner_cli.py test-api
 
 在项目根目录中直接向 Claude Code、Gemini CLI、OpenCode、Codex、Cursor 或 Antigravity 发送以下指令：
 
-> 请阅读 [`docs/AGENT_INSTALL.zh-CN.md`](docs/AGENT_INSTALL.zh-CN.md)，使用 `python dreamrunner_cli.py install --non-interactive --create-venv --install-deps --json` 自动完成 Dreamrunner Studio 部署，运行 `python dreamrunner_cli.py doctor --json` 验证 Python 依赖、FFmpeg 和 ComfyUI 连通性；当我提供自定义的 ComfyUI `.json` 工作流时，请执行 `python dreamrunner_cli.py inspect-workflow <文件路径> --register --json` 预读并核对所有输入输出节点映射，确认无误后启动 `python run.py`。
+> 请完整下载Github的项目【valky86/Dreamrunner-Studio/】，阅读 [`docs/AGENT_INSTALL.zh-CN.md`](docs/AGENT_INSTALL.zh-CN.md)，使用 `python dreamrunner_cli.py install --non-interactive --create-venv --install-deps --json` 自动完成 Dreamrunner Studio 部署，运行 `python dreamrunner_cli.py doctor --json` 验证 Python 依赖、FFmpeg 和 ComfyUI 连通性；当我提供自定义的 ComfyUI `.json` 工作流时，请执行 `python dreamrunner_cli.py inspect-workflow <文件路径> --register --json` 预读并核对所有输入输出节点映射，确认无误后启动 `python run.py`。
 
 完整 Agent 参数规范与故障排查请查看 [`docs/AGENT_INSTALL.zh-CN.md`](docs/AGENT_INSTALL.zh-CN.md)。
 
