@@ -118,7 +118,7 @@ python dreamrunner_cli.py test-api
 
 Give this prompt to Claude Code, Gemini CLI, OpenCode, Codex, Cursor, or Antigravity inside the repository root:
 
-> Read [`docs/AGENT_INSTALL.md`](docs/AGENT_INSTALL.md), deploy Dreamrunner Studio using `python dreamrunner_cli.py install --non-interactive --create-venv --install-deps --json`, run `python dreamrunner_cli.py doctor --json` to verify FFmpeg, Python packages, and ComfyUI connectivity, and if I provide a ComfyUI `.json` workflow file, run `python dreamrunner_cli.py inspect-workflow <file> --register --json` to pre-read and verify all input/output node bindings before launching `python run.py`.
+> Clone the project [Dreamrunner-Studio] on Github, Read [`docs/AGENT_INSTALL.md`](docs/AGENT_INSTALL.md), deploy Dreamrunner Studio using `python dreamrunner_cli.py install --non-interactive --create-venv --install-deps --json`, run `python dreamrunner_cli.py doctor --json` to verify FFmpeg, Python packages, and ComfyUI connectivity, and if I provide a ComfyUI `.json` workflow file, run `python dreamrunner_cli.py inspect-workflow <file> --register --json` to pre-read and verify all input/output node bindings before launching `python run.py`.
 
 See [`docs/AGENT_INSTALL.md`](docs/AGENT_INSTALL.md) for the complete agent schema, JSON flags, and UI-format vs API-format troubleshooting.
 
